@@ -1,0 +1,76 @@
+{
+  "experiment_name": "toy2d_main",
+  "datasets": ["checkerboard", "eight_gaussians"],
+  "seeds": [42, 123, 2026],
+  "data_seed": 202601,
+  "n_train": 100000,
+  "n_val": 10000,
+  "n_test": 10000,
+  "model": {
+    "hidden_dim": 256,
+    "time_dim": 128,
+    "num_blocks": 4
+  },
+  "training": {
+    "num_steps": 20000,
+    "batch_size": 512,
+    "ot_block_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "log_every": 200,
+    "ddpm_num_steps": 1000,
+    "ddpm_beta_start": 0.0001,
+    "ddpm_beta_end": 0.02
+  },
+  "methods": [
+    {"name": "ddpm", "family": "ddpm", "loss_type": "simple"},
+    {"name": "ddpm_vlb", "family": "ddpm", "loss_type": "vlb_weighted"},
+    {"name": "cfm_indep_uniform", "family": "cfm", "coupling": "independent", "time_sampling": "uniform"},
+    {"name": "cfm_ot_uniform", "family": "cfm", "coupling": "ot", "time_sampling": "uniform"},
+    {"name": "cfm_ot_logitnorm", "family": "cfm", "coupling": "ot", "time_sampling": "logit_normal"}
+  ],
+  "evaluation": {
+    "n_eval_samples": 10000,
+    "eval_batch_size": 5000,
+    "w2_samples": 1000,
+    "w2_repeats": 2,
+    "mmd_samples": 4000,
+    "traj_save_n": 64,
+    "ddpm_evals": [
+      {"sampler": "ddpm", "nfe": 1000, "time_schedule": "uniform"},
+      {"sampler": "ddpm", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 2, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 5, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 100, "time_schedule": "uniform"}
+    ],
+    "cfm_evals": [
+      {"sampler": "euler", "nfe": 2, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 5, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 2, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 6, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 4, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 8, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 48, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 5, "time_schedule": "cosine"},
+      {"sampler": "euler", "nfe": 10, "time_schedule": "cosine"},
+      {"sampler": "euler", "nfe": 20, "time_schedule": "cosine"},
+      {"sampler": "euler", "nfe": 5, "time_schedule": "power", "schedule_power": 1.5},
+      {"sampler": "euler", "nfe": 10, "time_schedule": "power", "schedule_power": 1.5}
+    ]
+  }
+}

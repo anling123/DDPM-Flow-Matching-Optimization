@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+/data/
+results/
+results_smoke/
+*.tar.gz
+*.log
+*.pt
+*.pth
+*.npz
+*.npy
+*.pdf
+*.pptx

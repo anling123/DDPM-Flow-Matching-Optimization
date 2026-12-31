@@ -1,0 +1,69 @@
+{
+  "experiment_name": "fashion_mnist_main",
+  "seeds": [42, 123, 2026],
+  "classifier": {
+    "epochs": 25,
+    "batch_size": 256,
+    "lr": 0.001,
+    "seed": 202600
+  },
+  "model": {
+    "in_ch": 1,
+    "base_ch": 64,
+    "ch_mult": [1, 2, 2],
+    "time_dim": 256
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 256,
+    "ot_block_size": 256,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "use_amp_bf16": true,
+    "gpu_cache": true,
+    "ddpm_num_steps": 1000,
+    "ddpm_beta_start": 0.0001,
+    "ddpm_beta_end": 0.02
+  },
+  "methods": [
+    {"name": "ddpm", "family": "ddpm", "loss_type": "simple"},
+    {"name": "cfm_indep_uniform", "family": "cfm", "coupling": "independent", "time_sampling": "uniform"},
+    {"name": "cfm_ot_uniform", "family": "cfm", "coupling": "ot", "time_sampling": "uniform"},
+    {"name": "cfm_ot_logitnorm", "family": "cfm", "coupling": "ot", "time_sampling": "logit_normal"}
+  ],
+  "evaluation": {
+    "n_eval_samples": 10000,
+    "eval_batch_size": 1000,
+    "grid_save_n": 64,
+    "ddpm_evals": [
+      {"sampler": "ddpm", "nfe": 1000, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 5, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "ddim", "nfe": 100, "time_schedule": "uniform"}
+    ],
+    "cfm_evals": [
+      {"sampler": "euler", "nfe": 2, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 5, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 6, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 10, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 50, "time_schedule": "uniform"},
+      {"sampler": "heun", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 8, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 20, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 48, "time_schedule": "uniform"},
+      {"sampler": "rk4", "nfe": 100, "time_schedule": "uniform"},
+      {"sampler": "euler", "nfe": 5, "time_schedule": "cosine"},
+      {"sampler": "euler", "nfe": 10, "time_schedule": "cosine"},
+      {"sampler": "euler", "nfe": 20, "time_schedule": "cosine"}
+    ]
+  }
+}
